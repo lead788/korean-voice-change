@@ -1,0 +1,36 @@
+export interface ApickOptions {
+	/** 에이픽 인증키. 생략하면 APICK_API_KEY 환경변수를 씁니다. */
+	apiKey?: string;
+	/** true 이면 요금이 차감되지 않는 고정 응답(/test)으로 호출합니다. */
+	test?: boolean;
+	baseUrl?: string;
+	timeoutMs?: number;
+}
+export interface PollOptions extends ApickOptions { intervalMs?: number; waitTimeoutMs?: number; format?: "pdf" | "json"; }
+export interface ApickResponse<T = Record<string, unknown>> {
+	data: T;
+	api: { success: boolean; cost: number; ms?: number; pl_id?: number };
+}
+export interface ApickPdfResult { status: number; contentType: string; buffer: Buffer; }
+export interface ApickWaiting { status: 202; waiting: true; retryAfter: number | null; data: unknown; api?: unknown; }
+export class ApickError extends Error {
+	status: number;
+	code: string | null;
+	response: unknown;
+}
+
+export interface ChangeVoiceInput {
+	/** 변조음 타입 (1: 저음, 2: 고음) */
+	type: string;
+	/** media_url */
+	media_url?: string;
+}
+/** 음성 변조 */
+export function changeVoice(input: ChangeVoiceInput, options?: ApickOptions): Promise<ApickResponse>;
+
+export interface ApickClient {
+	changeVoice(input: ChangeVoiceInput, options?: ApickOptions): Promise<ApickResponse>;
+}
+export function createClient(defaults?: ApickOptions): ApickClient;
+declare const main: typeof changeVoice;
+export default main;
