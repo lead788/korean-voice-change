@@ -1,6 +1,6 @@
 {
   "name": "korean-voice-change",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "음성 파일의 목소리를 바꾸는 Node.js 라이브러리 | Change the voice in an audio file. | changeVoice() | APICK REST API client",
   "keywords": [
     "korean",
